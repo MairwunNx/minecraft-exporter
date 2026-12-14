@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.3
+
+- **Dependencies.** Go 1.27.5 and golang.org/x/sys 0.51.0.
+
 ## 3.1.2
 
 - **Dependencies.** Go 1.27.4, prometheus/common 0.74.0, and golang.org/x/sys 0.50.0.
