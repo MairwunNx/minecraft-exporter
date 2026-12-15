@@ -2,9 +2,9 @@
 
 ![minecraft-exporter: your Minecraft server in Prometheus](media/hero.webp)
 
-[![Release](https://img.shields.io/github/v/release/MairwunNx/minecraft-exporter?label=release)](https://github.com/MairwunNx/minecraft-exporter/releases/latest) [![Docker](https://img.shields.io/badge/docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/MairwunNx/minecraft-exporter/pkgs/container/minecraft-exporter) [![Build](https://img.shields.io/github/actions/workflow/status/MairwunNx/minecraft-exporter/ci.yml?branch=master&label=build)](https://github.com/MairwunNx/minecraft-exporter/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/MairwunNx/minecraft-exporter)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/MairwunNx/minecraft-exporter?label=release)](https://github.com/MairwunNx/minecraft-exporter/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MairwunNx/minecraft-exporter/ci.yml?branch=master&label=build)](https://github.com/MairwunNx/minecraft-exporter/actions/workflows/ci.yml)
 
-📊 **minecraft-exporter** turns your Minecraft server into Prometheus metrics, on Paper, Fabric, or NeoForge, and even the world you play alone: TPS and tick times, memory, worlds, every player’s statistics, deaths, and advancements. It reads [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi), so the server needs that one plugin or mod and nothing else. Pair it with the [Grafana dashboard](https://github.com/MairwunNx/minecraft-grafana) and see the whole server on one page.
+**minecraft-exporter** serves a Minecraft server’s metrics to Prometheus. It runs on Paper, Fabric, or NeoForge and reads [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi), so the server needs that one plugin or mod and nothing else. Pair it with the [Grafana dashboard](https://github.com/MairwunNx/minecraft-grafana) to see the whole server on one page.
 
 [Русская версия](README.RU.md)
 
@@ -12,20 +12,21 @@
 
 ![Players on the dashboard: who’s online and every player’s statistics](https://raw.githubusercontent.com/MairwunNx/minecraft-grafana/master/media/players.png)
 
-## What you get
+## What it exports
 
-- ⏱️ **Performance:** TPS over one, five, and fifteen minutes, tick times by percentile, CPU, the Java heap, garbage collection, threads.
-- 🌍 **Worlds:** loaded chunks, entities and the most common types, block entities, time of day, the day count, weather.
-- 👥 **Players:** who’s online with ping, health, and level, when each player joined and was last seen, and lifetime statistics from the game itself: play time, deaths, kills, blocks mined, distance, diamonds, advancements, and more.
-- 💀 **Activity:** joins, deaths by cause and killer, advancements by frame, first-time players, and events other plugins share through WorldAPI.
-- 🔐 **More with a token:** the host’s load, memory, and disk, the console’s warnings and errors, plugins and their versions, what crowds each world, where each player stands, and who chats how much.
-- 🎮 **Singleplayer too:** run it beside your game, and a ready Compose file brings up Prometheus and Grafana for your world.
-- 🛰️ **Many servers from one exporter**, the way the blackbox exporter does it.
-- 🪶 **Light on the server:** it runs next to Prometheus, not inside the game, and costs a few HTTP requests per scrape.
+- **Performance:** TPS over one, five, and fifteen minutes, tick times by percentile, CPU, the Java heap, garbage collection, and threads.
+- **Worlds:** loaded chunks, entities by type, block entities, time of day, day count, and weather.
+- **Players:** who is online, with ping, health, and level, when each player joined and was last seen, and lifetime statistics such as play time, deaths, kills, blocks mined, distance, and diamonds.
+- **Activity:** joins, deaths by cause and killer, advancements by frame, first-time players, and events that other plugins share through WorldAPI.
+- **With a token:** the host’s load, memory, and disk, console warnings and errors, plugins and their versions, what crowds each world, where each player stands, and chat messages per player.
+- **Singleplayer:** run the exporter beside your game. A Compose file starts Prometheus and Grafana for your world.
+- **Many servers:** one exporter reads several servers, the way the blackbox exporter does.
+
+The exporter runs next to Prometheus, not inside the game. Each scrape makes a few HTTP requests to WorldAPI.
 
 ## Get started
 
-You need [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi) 3.0 or newer on Paper 26.3, or 4.2.0 or newer on Fabric or NeoForge. Playing alone? [Singleplayer](https://github.com/MairwunNx/minecraft-exporter/wiki/Singleplayer) has the steps.
+You need [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi) 3.0 or newer on Paper 26.3, or 4.2.0 or newer on Fabric or NeoForge. For a world you play alone, read [Singleplayer](https://github.com/MairwunNx/minecraft-exporter/wiki/Singleplayer).
 
 1. Run the exporter with your WorldAPI’s address:
 
@@ -69,8 +70,8 @@ For developers:
 - **[Mo’Bosses](https://github.com/MairwunNx/mobosses)** – monsters that spawn as bosses with classes, abilities, and loot.
 - **[minecraft-grafana](https://github.com/MairwunNx/minecraft-grafana)** – the Grafana dashboard for WorldAPI.
 
-## Content disclosures
+## Disclosures
 
-- 🤖 **AI-generated code.** AI agents wrote much of the code.
-- 📈 It reads WorldAPI and serves metrics to your Prometheus, and nothing else leaves.
-- No generative AI, telemetry, paid features, or ads.
+- AI agents wrote much of the code.
+- The exporter reads WorldAPI and serves metrics to your Prometheus. Nothing else leaves.
+- The exporter has no generative AI features, telemetry, paid features, or ads.
