@@ -75,3 +75,5 @@ For developers:
 - AI agents wrote much of the code.
 - The exporter reads WorldAPI and serves metrics to your Prometheus. Nothing else leaves.
 - The exporter has no generative AI features, telemetry, paid features, or ads.
+
+> Made by Pavel Erokhin (Павел Ерохин), aka mairwunnx.
