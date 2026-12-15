@@ -16,14 +16,14 @@
 
 WorldAPI 4.2.0 runs on Fabric and NeoForge, and in singleplayer worlds. The exporter tells them apart; no metric changes its name.
 
-- **Where it runs.** `minecraft_info` gains `platform` (`paper`, `fabric`, or `neoforge`) and `side` (`dedicated`, or `integrated` for a singleplayer world). An older WorldAPI reads as `paper` and `dedicated`.
-- **Plugins or mods.** `minecraft_plugin_enabled` gains `kind`: `plugin` on Paper, `mod` on Fabric and NeoForge.
+- 🧭 **Where it runs.** `minecraft_info` gains `platform` (`paper`, `fabric`, or `neoforge`) and `side` (`dedicated`, or `integrated` for a singleplayer world). An older WorldAPI reads as `paper` and `dedicated`.
+- 🧩 **Plugins or mods.** `minecraft_plugin_enabled` gains `kind`: `plugin` on Paper, `mod` on Fabric and NeoForge.
 - ⏸️ **`minecraft_paused`** is 1 while a singleplayer game sits paused and nothing ticks.
-- **A preset for singleplayer.** `examples/singleplayer/compose.yaml` runs Prometheus and Grafana with the dashboard for the world you play, with the exporter beside the game, since a singleplayer world listens on this computer only.
+- 🎮 **A preset for singleplayer.** `examples/singleplayer/compose.yaml` runs Prometheus and Grafana with the dashboard for the world you play, with the exporter beside the game, since a singleplayer world listens on this computer only.
 
 ## 3.0.0
 
-- **Breaking: `minecraft_world_days_total` is now `minecraft_world_days`, a gauge.** The day count is no counter: `/time set` can move it back, and `rate()` or `increase()` over it made no sense. Change your queries and alerts to the new name; minecraft-grafana 1.4.0 already uses it.
+- 💥 **Breaking: `minecraft_world_days_total` is now `minecraft_world_days`, a gauge.** The day count is no counter: `/time set` can move it back, and `rate()` or `increase()` over it made no sense. Change your queries and alerts to the new name; minecraft-grafana 1.4.0 already uses it.
 
 ## 2.0.1
 
@@ -41,7 +41,7 @@ Checked against WorldAPI 4.0.0: every endpoint the exporter reads still answers 
 
 ## 1.1.0
 
-- **More with a token.** Each WorldAPI permission opens its own metrics: the host's load, memory, disk, and open files (`system:read`); console lines by level, and warnings and errors by who logged them (`logs:read`); plugins and their versions, and what crowds each world: items on the ground, villagers, pets, named mobs, the five busiest chunks with their hoppers (`server:read`); where each online player stands (`players:private`); chat messages per player (`chat:read`); bans, operators, and the whitelist (`players:moderate`).
+- 🔐 **More with a token.** Each WorldAPI permission opens its own metrics: the host's load, memory, disk, and open files (`system:read`); console lines by level, and warnings and errors by who logged them (`logs:read`); plugins and their versions, and what crowds each world: items on the ground, villagers, pets, named mobs, the five busiest chunks with their hoppers (`server:read`); where each online player stands (`players:private`); chat messages per player (`chat:read`); bans, operators, and the whitelist (`players:moderate`).
 - **Mo’Bosses:** bosses alive, and spawned and killed by type and class, when the plugin shares its data through WorldAPI.
 - **A missing permission is no longer an error.** The exporter leaves an endpoint its token can't read for 10 minutes, and `minecraft_exporter_endpoint_allowed` shows which ones are open; `minecraft_exporter_request_errors_total` counts real failures only.
 - With a token, statistics refresh 12 at a time instead of 6.
